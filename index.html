@@ -15,7 +15,7 @@
     --green: #00e5a0; --green-dim: rgba(0,229,160,0.12);
     --red: #ff4d6d; --red-dim: rgba(255,77,109,0.12);
     --text: #f0f0f5; --muted: #6b6b80; --accent: #7b61ff;
-    --orange: #f59e0b; --orange-dim: rgba(245,158,11,0.12);
+    --orange: #f59e0b;
   }
   body { background: var(--bg); color: var(--text); font-family: 'DM Sans', sans-serif; min-height: 100vh; overflow-x: hidden; }
   body::before {
@@ -27,7 +27,7 @@
   header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 32px; flex-wrap: wrap; gap: 12px; }
   .logo { display: flex; align-items: center; gap: 14px; }
   .spider-icon { width: 44px; height: 44px; background: linear-gradient(135deg, var(--accent), #a855f7); border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 22px; flex-shrink: 0; }
-  .logo-text h1 { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: -0.5px; color: var(--text); }
+  .logo-text h1 { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
   .logo-text p { font-size: 12px; color: var(--muted); font-family: 'JetBrains Mono', monospace; letter-spacing: 0.5px; }
   .refresh-btn { background: var(--surface2); border: 1px solid var(--border); color: var(--muted); padding: 8px 16px; border-radius: 8px; font-family: 'JetBrains Mono', monospace; font-size: 12px; cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px; }
   .refresh-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.15); }
@@ -41,6 +41,7 @@
   .stat-card .sub { font-size: 11px; color: var(--muted); margin-top: 4px; }
   .archie-bar { margin-top: 8px; height: 4px; background: var(--surface2); border-radius: 2px; overflow: hidden; }
   .archie-fill { height: 100%; border-radius: 2px; transition: width 1s ease; }
+  .archie-label { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
   .chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 28px; margin-bottom: 28px; }
   .chart-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 8px; }
   .chart-title { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; }
@@ -48,26 +49,25 @@
   .live-dot { width: 6px; height: 6px; background: var(--green); border-radius: 50%; animation: pulse 2s ease-in-out infinite; }
   @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: 0.4; transform: scale(0.8); } }
   .chart-wrap { position: relative; width: 100%; height: 360px; }
-  .recent-table { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; }
-  .table-header { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding: 14px 20px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
-  .table-row { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; padding: 12px 20px; border-bottom: 1px solid var(--border); font-size: 13px; transition: background 0.15s; align-items: center; }
+  .recent-table { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; overflow: hidden; margin-bottom: 28px; }
+  .table-header { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr; padding: 14px 20px; border-bottom: 1px solid var(--border); font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.8px; text-transform: uppercase; }
+  .table-row { display: grid; grid-template-columns: 2fr 1.2fr 1fr 1fr 1fr; padding: 12px 20px; border-bottom: 1px solid var(--border); font-size: 13px; transition: background 0.15s; align-items: center; }
   .table-row:last-child { border-bottom: none; }
   .table-row:hover { background: var(--surface2); }
-  .table-row .horse { font-weight: 500; }
-  .table-row .track { color: var(--muted); font-size: 12px; }
   .badge { display: inline-block; padding: 3px 8px; border-radius: 4px; font-family: 'JetBrains Mono', monospace; font-size: 11px; font-weight: 600; }
   .badge.win { background: var(--red-dim); color: var(--red); }
   .badge.unplaced { background: var(--green-dim); color: var(--green); }
+  .badge.pending { background: rgba(107,107,128,0.15); color: var(--muted); }
   .pl-val { font-family: 'JetBrains Mono', monospace; font-weight: 600; font-size: 13px; }
   .pl-pos { color: var(--green); }
   .pl-neg { color: var(--red); }
   .error-msg { background: var(--red-dim); border: 1px solid var(--red); color: var(--red); padding: 16px 20px; border-radius: 10px; font-family: 'JetBrains Mono', monospace; font-size: 13px; display: none; margin-bottom: 20px; }
   .last-updated { text-align: center; font-size: 11px; color: var(--muted); font-family: 'JetBrains Mono', monospace; margin-top: 20px; letter-spacing: 0.5px; }
   .loading { text-align: center; padding: 60px; color: var(--muted); font-family: 'JetBrains Mono', monospace; font-size: 13px; }
-  .archie-label { font-size: 10px; color: var(--muted); margin-top: 2px; font-family: 'JetBrains Mono', monospace; }
   @media (max-width: 600px) {
     .table-header, .table-row { grid-template-columns: 2fr 1fr 1fr; }
-    .table-header :nth-child(4), .table-header :nth-child(5), .table-row :nth-child(4), .table-row :nth-child(5) { display: none; }
+    .table-header :nth-child(4), .table-header :nth-child(5),
+    .table-row :nth-child(4), .table-row :nth-child(5) { display: none; }
   }
 </style>
 </head>
@@ -87,7 +87,7 @@
   </header>
 
   <div id="errorMsg" class="error-msg"></div>
-  <div id="layStatsGrid" class="stats-grid">
+  <div id="statsGrid" class="stats-grid">
     <div class="stat-card"><div class="label">Loading</div><div class="value" style="color:var(--muted)">...</div></div>
   </div>
   <div class="chart-card">
@@ -98,22 +98,28 @@
     <div class="chart-wrap"><canvas id="layChart"></canvas></div>
   </div>
   <div class="recent-table" id="layTable">
-    <div class="loading">Fetching lay bet data...</div>
+    <div class="loading">Fetching data...</div>
   </div>
   <div class="last-updated" id="layUpdated"></div>
 </div>
 
 <script>
-const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS2opzddwh1dAr_y3HSeC5LOp9bZZ-aU_A-hNaGTF7y4_kODQjh-YxlGTbDduuWa7rw96sDIH6sAZA8/pub?gid=2029437055&single=true&output=csv&t=';
+// ── CONFIG ────────────────────────────────────────────────
+// Column positions (0-indexed) matching your sheet:
+// Date=0, Track=1, Race=2, Horse=3, Win Price=4, Result=5, Stake=6, Liability=7, P&L=8, Running P&L=9
+const COL = { date:0, track:1, race:2, horse:3, price:4, result:5, stake:6, liability:7, pl:8 };
+
+const CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vS2opzddwh1dAr_y3HSeC5LOp9bZZ-aU_A-hNaGTF7y4_kODQjh-YxlGTbDduuWa7rw96sDIH6sAZA8/pub?gid=2029437055&single=true&output=csv';
+
 let layChart = null;
 
 function parseCSV(text) {
-  return text.trim().split('\n').map(line => {
+  const lines = text.trim().split('\n');
+  return lines.map(line => {
     const cols = []; let cur = '', inQ = false;
-    for (let i = 0; i < line.length; i++) {
-      const ch = line[i];
-      if (ch === '"') inQ = !inQ;
-      else if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
+    for (const ch of line) {
+      if (ch === '"') { inQ = !inQ; continue; }
+      if (ch === ',' && !inQ) { cols.push(cur.trim()); cur = ''; }
       else cur += ch;
     }
     cols.push(cur.trim());
@@ -121,20 +127,21 @@ function parseCSV(text) {
   });
 }
 
-function fmt(v) { return (v >= 0 ? '+' : '') + '$' + Math.abs(v).toFixed(2); }
+function fmt(v) {
+  if (v === null || v === undefined || isNaN(v)) return '—';
+  return (v >= 0 ? '+' : '') + '$' + Math.abs(v).toFixed(2);
+}
 
 function calcArchie(bets) {
-  // For lay bets: win = UNPLACED, loss = WIN
-  const wins = bets.filter(b => b.result.toUpperCase() === 'UNPLACED').length;
-  const n = bets.length;
-  if (n < 5) return null;
-  // average lay odds
-  const avgOdds = bets.reduce((s, b) => s + b.price, 0) / n;
-  const be = 1 - 1 / avgOdds; // break-even strike rate for laying
-  const expected = n * be;
+  const settled = bets.filter(b => b.result === 'UNPLACED' || b.result === 'WIN');
+  if (settled.length < 10) return null;
+  const wins = settled.filter(b => b.result === 'UNPLACED').length;
+  const n = settled.length;
+  const avgOdds = settled.reduce((s, b) => s + b.price, 0) / n;
+  const be = 1 - 1 / avgOdds;
   const variance = n * be * (1 - be);
   if (variance <= 0) return null;
-  return (wins - expected) / Math.sqrt(variance);
+  return (wins - n * be) / Math.sqrt(variance);
 }
 
 function archieColor(a) {
@@ -145,7 +152,7 @@ function archieColor(a) {
 }
 
 function archieLabel(a) {
-  if (a === null) return 'insufficient data';
+  if (a === null) return 'need 10+ settled bets';
   if (a >= 5.0) return 'exceptional — almost certainly skill';
   if (a >= 3.0) return 'highly unlikely to be random';
   if (a >= 1.5) return 'moderate skill signal';
@@ -155,18 +162,21 @@ function archieLabel(a) {
 
 function buildChart(bets) {
   if (layChart) layChart.destroy();
+  const settled = bets.filter(b => b.pl !== null);
+  if (!settled.length) return;
+
   layChart = new Chart(document.getElementById('layChart'), {
     type: 'line',
     data: {
-      labels: bets.map((_, i) => '#' + (i + 1)),
+      labels: settled.map((_, i) => '#' + (i + 1)),
       datasets: [{
-        data: bets.map(b => b.cumulative),
+        data: settled.map(b => b.cumulative),
         borderColor: '#ff4d6d',
         backgroundColor: 'rgba(255,77,109,0.08)',
         fill: true, tension: 0.35,
-        pointRadius: bets.length > 60 ? 0 : 3,
+        pointRadius: settled.length > 80 ? 0 : 3,
         pointHoverRadius: 7, borderWidth: 2.5,
-        pointBackgroundColor: bets.map(b => b.cumulative >= 0 ? '#00e5a0' : '#ff4d6d'),
+        pointBackgroundColor: settled.map(b => b.cumulative >= 0 ? '#00e5a0' : '#ff4d6d'),
         pointBorderColor: 'transparent',
       }]
     },
@@ -179,12 +189,15 @@ function buildChart(bets) {
           backgroundColor: '#1a1a24', borderColor: 'rgba(255,255,255,0.1)',
           borderWidth: 1, titleColor: '#f0f0f5', bodyColor: '#9090a0', padding: 12,
           callbacks: {
-            title: (items) => { const b = bets[items[0].dataIndex]; return b.horse + ' — ' + b.track + ' ' + b.race; },
-            label: (item) => {
-              const b = bets[item.dataIndex];
+            title: items => {
+              const b = settled[items[0].dataIndex];
+              return b.horse + ' — ' + b.track + ' ' + b.race;
+            },
+            label: item => {
+              const b = settled[item.dataIndex];
               return [
                 ' Cumulative: ' + fmt(parseFloat(item.raw)),
-                ' This bet: ' + (b.pl > 0 ? '+' : '') + '$' + b.pl.toFixed(2) + ' (' + b.result + ' @ $' + b.price + ')',
+                ' This bet: ' + fmt(b.pl) + ' (' + b.result + ' @ $' + b.price.toFixed(2) + ')',
                 ' ' + b.date
               ];
             }
@@ -195,7 +208,11 @@ function buildChart(bets) {
         x: { display: false },
         y: {
           grid: { color: 'rgba(255,255,255,0.05)' },
-          ticks: { color: '#6b6b80', font: { family: 'JetBrains Mono', size: 11 }, callback: v => (v >= 0 ? '+' : '') + '$' + v }
+          ticks: {
+            color: '#6b6b80',
+            font: { family: 'JetBrains Mono', size: 11 },
+            callback: v => (v >= 0 ? '+' : '') + '$' + v
+          }
         }
       }
     }
@@ -203,32 +220,33 @@ function buildChart(bets) {
 }
 
 function buildStats(bets) {
-  let cum = 0, wins = 0, losses = 0, biggestWin = 0, biggestLoss = 0;
-  let totalLiability = 0;
+  const settled = bets.filter(b => b.pl !== null);
+  if (!settled.length) return;
 
-  bets.forEach(b => {
+  let cum = 0, wins = 0, losses = 0, biggestWin = 0, biggestLoss = 0, totalLib = 0;
+  settled.forEach(b => {
     cum = Math.round((cum + b.pl) * 100) / 100;
     b.cumulative = cum;
-    const liability = (b.price - 1) * b.stake;
-    totalLiability += liability;
+    totalLib += b.liability || 0;
     if (b.pl > 0) { wins++; biggestWin = Math.max(biggestWin, b.pl); }
-    else { losses++; biggestLoss = Math.max(biggestLoss, Math.abs(b.pl)); }
+    else           { losses++; biggestLoss = Math.max(biggestLoss, Math.abs(b.pl)); }
   });
 
-  const strike = bets.length ? Math.round(wins / bets.length * 1000) / 10 : 0;
-  const roi = totalLiability > 0 ? (cum / totalLiability * 100) : 0;
-  const roc = totalLiability > 0 ? Math.round((cum / totalLiability * 100) * 100) / 100 : 0;
-  const archie = calcArchie(bets);
-  const archieVal = archie !== null ? archie.toFixed(2) : 'N/A';
-  const archieC = archie !== null ? archieColor(archie) : 'var(--muted)';
-  const archieW = archie !== null ? Math.min(Math.abs(archie) / 5 * 100, 100) : 0;
-  const archieL = archie !== null ? archieLabel(archie) : 'insufficient data';
+  const n      = settled.length;
+  const strike = n ? (wins / n * 100).toFixed(1) : 0;
+  const roi    = totalLib > 0 ? (cum / totalLib * 100).toFixed(1) : '—';
+  const archie = calcArchie(settled);
+  const aVal   = archie !== null ? archie.toFixed(2) : 'N/A';
+  const aCol   = archie !== null ? archieColor(archie) : 'var(--muted)';
+  const aW     = archie !== null ? Math.min(Math.abs(archie) / 5 * 100, 100) : 0;
+  const aLbl   = archieLabel(archie);
+  const pending = bets.filter(b => b.result === 'PENDING').length;
 
-  document.getElementById('layStatsGrid').innerHTML = `
+  document.getElementById('statsGrid').innerHTML = `
     <div class="stat-card">
       <div class="label">Total P/L</div>
       <div class="value ${cum >= 0 ? 'pl-pos' : 'pl-neg'}">${fmt(cum)}</div>
-      <div class="sub">from ${bets.length} bets</div>
+      <div class="sub">${n} settled${pending ? ' · ' + pending + ' pending' : ''}</div>
     </div>
     <div class="stat-card">
       <div class="label">Strike Rate</div>
@@ -237,24 +255,24 @@ function buildStats(bets) {
     </div>
     <div class="stat-card">
       <div class="label">ROI</div>
-      <div class="value ${roi >= 0 ? 'pl-pos' : 'pl-neg'}">${roi.toFixed(1)}%</div>
+      <div class="value ${parseFloat(roi) >= 0 ? 'pl-pos' : 'pl-neg'}">${roi}%</div>
       <div class="sub">on total liability</div>
     </div>
     <div class="stat-card">
-      <div class="label">Return on Capital</div>
-      <div class="value ${roc >= 0 ? 'pl-pos' : 'pl-neg'}">${roc.toFixed(1)}%</div>
-      <div class="sub">profit / risk staked</div>
-    </div>
-    <div class="stat-card">
       <div class="label">Archie Score</div>
-      <div class="value" style="color:${archieC}">${archieVal}</div>
-      <div class="archie-bar"><div class="archie-fill" style="width:${archieW}%;background:${archieC}"></div></div>
-      <div class="archie-label">${archieL}</div>
+      <div class="value" style="color:${aCol}">${aVal}</div>
+      <div class="archie-bar"><div class="archie-fill" style="width:${aW}%;background:${aCol}"></div></div>
+      <div class="archie-label">${aLbl}</div>
     </div>
     <div class="stat-card">
       <div class="label">Best Win</div>
-      <div class="value pl-pos">+$${biggestWin.toFixed(2)}</div>
-      <div class="sub">worst -$${biggestLoss.toFixed(2)}</div>
+      <div class="value pl-pos">${fmt(biggestWin)}</div>
+      <div class="sub">worst ${fmt(-biggestLoss)}</div>
+    </div>
+    <div class="stat-card">
+      <div class="label">Total Bets</div>
+      <div class="value" style="color:var(--text)">${bets.length}</div>
+      <div class="sub">since Apr 27</div>
     </div>
   `;
 }
@@ -265,83 +283,80 @@ async function loadAll() {
   document.getElementById('errorMsg').style.display = 'none';
 
   try {
-    const res  = await fetch(CSV_URL + Date.now());
+    const res = await fetch(CSV_URL + '&nocache=' + Date.now());
     if (!res.ok) throw new Error('HTTP ' + res.status);
-    const rows = parseCSV(await res.text());
+    const text = await res.text();
+    const rows = parseCSV(text);
 
-    // Find header row to detect column positions
-    // Expected: Date, Track, Race, Horse, Win Price, Result, [Stake], ...
-    const header = rows[0].map(h => h.toLowerCase().trim());
-    const iDate   = header.findIndex(h => h.includes('date'));
-    const iTrack  = header.findIndex(h => h.includes('track'));
-    const iRace   = header.findIndex(h => h.includes('race'));
-    const iHorse  = header.findIndex(h => h.includes('horse'));
-    const iPrice  = header.findIndex(h => h.includes('price') || h.includes('odds') || h.includes('win'));
-    const iResult = header.findIndex(h => h.includes('result'));
-    const iStake  = header.findIndex(h => h.includes('stake'));
-    const iLib    = header.findIndex(h => h.includes('liab'));
-    const iPL     = header.findIndex(h => h === 'p&l' || h === 'pl' || h.includes('p/l') || h.includes('pnl'));
+    if (rows.length < 2) throw new Error('Sheet appears empty');
 
+    // Skip header row (row 0)
     const bets = [];
     for (let i = 1; i < rows.length; i++) {
       const r = rows[i];
-      if (!r || r.length < 5) continue;
+      if (!r || r.length < 4) continue;
 
-      const date   = (iDate  >= 0 ? r[iDate]  : r[0] || '').trim();
-      const track  = (iTrack >= 0 ? r[iTrack] : r[1] || '').trim();
-      const race   = (iRace  >= 0 ? r[iRace]  : r[2] || '').trim();
-      const horse  = (iHorse >= 0 ? r[iHorse] : r[3] || '').trim();
-      const priceRaw = (iPrice >= 0 ? r[iPrice] : r[4] || '').replace('$','').trim();
-      const result = (iResult >= 0 ? r[iResult]: r[5] || '').trim();
+      const date   = (r[COL.date]   || '').trim();
+      const track  = (r[COL.track]  || '').trim();
+      const race   = (r[COL.race]   || '').trim();
+      const horse  = (r[COL.horse]  || '').trim();
+      const result = (r[COL.result] || '').trim().toUpperCase();
 
-      if (!horse || !priceRaw || !result) continue;
-      const price = parseFloat(priceRaw);
+      if (!horse) continue;
+
+      const price = parseFloat((r[COL.price] || '').replace('$', ''));
       if (isNaN(price) || price <= 0) continue;
 
-      const res2 = result.toUpperCase();
-      if (!['WIN','UNPLACED','PLACED'].includes(res2)) continue;
+      // P&L — use column 8 directly
+      const plRaw = (r[COL.pl] || '').replace('$', '').trim();
+      const pl    = plRaw !== '' && plRaw !== '-' ? parseFloat(plRaw) : null;
 
-      // Use P&L from sheet if available, otherwise calculate from liability cap
-      let pl, stake;
-      if (iPL >= 0 && r[iPL]) {
-        pl = parseFloat(r[iPL].replace('$','').trim());
-        stake = iStake >= 0 && r[iStake] ? parseFloat(r[iStake].replace('$','').trim()) : Math.min(30 / (price - 1), 20);
-      } else {
-        // Calculate liability-capped staking
-        stake = Math.min(30 / (price - 1), 20);
-        const liability = stake * (price - 1);
-        pl = res2 === 'UNPLACED' ? stake * 0.95 : -liability;
-      }
+      // Liability — use column 7
+      const libRaw  = (r[COL.liability] || '').replace('$', '').trim();
+      const liability = libRaw !== '' ? parseFloat(libRaw) : (price - 1) * Math.min(30 / (price - 1), 20);
 
-      if (isNaN(pl)) continue;
-
-      bets.push({ date, track, race, horse, price, result: res2, pl, stake: stake || 10 });
+      bets.push({ date, track, race, horse, price, result, pl, liability, cumulative: 0 });
     }
 
-    if (!bets.length) throw new Error('No bets found — check sheet is published and has data');
+    if (!bets.length) throw new Error('No rows parsed — check sheet is published correctly');
 
     buildStats(bets);
-    buildChart(bets);
 
-    const recent = bets.slice(-15).reverse();
+    const settled = bets.filter(b => b.pl !== null);
+    buildChart(settled);
+
+    // Show last 20 bets reversed
+    const recent = [...bets].slice(-20).reverse();
     document.getElementById('layTable').innerHTML = `
-      <div class="table-header"><span>Horse</span><span>Track</span><span>Date</span><span>Result</span><span>P/L</span></div>
-      ${recent.map(b => `
-        <div class="table-row">
-          <span class="horse">${b.horse}</span>
-          <span class="track">${b.track} ${b.race}</span>
-          <span style="color:var(--muted);font-size:12px">${b.date}</span>
-          <span><span class="badge ${b.result.toLowerCase()}">${b.result}</span></span>
-          <span class="pl-val ${b.pl >= 0 ? 'pl-pos' : 'pl-neg'}">${fmt(b.pl)}</span>
-        </div>`).join('')}`;
+      <div class="table-header">
+        <span>Horse</span><span>Track / Race</span><span>Date</span><span>Result</span><span>P/L</span>
+      </div>
+      ${recent.map(b => {
+        const badgeClass = b.result === 'WIN' ? 'win'
+                         : b.result === 'UNPLACED' ? 'unplaced'
+                         : 'pending';
+        const plStr = b.pl !== null ? fmt(b.pl) : '—';
+        const plClass = b.pl !== null ? (b.pl >= 0 ? 'pl-pos' : 'pl-neg') : '';
+        return `
+          <div class="table-row">
+            <span style="font-weight:500">${b.horse}</span>
+            <span style="color:var(--muted);font-size:12px">${b.track} ${b.race}</span>
+            <span style="color:var(--muted);font-size:12px">${b.date}</span>
+            <span><span class="badge ${badgeClass}">${b.result || 'PENDING'}</span></span>
+            <span class="pl-val ${plClass}">${plStr}</span>
+          </div>`;
+      }).join('')}`;
 
     document.getElementById('layUpdated').textContent =
-      'Last updated ' + new Date().toLocaleString('en-AU') + ' · ' + bets.length + ' settled bets';
+      'Last updated ' + new Date().toLocaleString('en-AU') +
+      ' · ' + settled.length + ' settled · ' +
+      bets.filter(b => b.result === 'PENDING').length + ' pending';
 
   } catch(e) {
     const err = document.getElementById('errorMsg');
     err.style.display = 'block';
     err.textContent = 'Could not load data: ' + e.message;
+    console.error(e);
   }
 
   btn.classList.remove('spinning');
